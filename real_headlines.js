@@ -11,10 +11,8 @@ const run = async () => {
 
     for (let i = 1; i <= MAX_PAGES_OF_HEADLINES; i++) {
         console.log(`Getting page ${i} of real headlines...`);
-        const { err, res, body } = await Promise.fromCallback((cb) => 
-            request.get({ url: URL_BASE(i), json: true }, cb));
-
-        if (err) throw new Error(err);
+        const [res, body] = await Promise.fromCallback((cb) =>
+            request.get({ url: URL_BASE(i), json: true }, cb), { multiArgs: true });
 
         Object.keys(body).map((key) => {
             // filter out non-news headlines

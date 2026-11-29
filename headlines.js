@@ -4,7 +4,7 @@ const options = require('optimist').argv;
 
 async function run() {
     if (options.onion) await OnionHeadlines.run();
-    if (options.real) RealHeadlines.run();
+    if (options.real) await RealHeadlines.run();
 }
 
 run();
