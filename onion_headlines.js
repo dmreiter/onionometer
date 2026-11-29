@@ -16,7 +16,7 @@ const get_headlines = async (page, page_number, headlines) => {
     const html = await page.evaluate(() => document.body.innerHTML);
     const $ = cheerio.load(html);
     const new_headlines = $('.headline').map((i, e) => {
-        const text = $(e).text().replace(/'"\(\)-/g, '').toLowerCase();
+        const text = $(e).text().replace(/['"()-]/g, '').toLowerCase();
         if (text.split(' ').length < 6)
             return null;
         return text;
